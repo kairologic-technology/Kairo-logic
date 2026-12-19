@@ -2,14 +2,178 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import gsap from "gsap";
 import { OPS_FAQS } from "@/lib/ops-lex-faqs";
 
+const CHIP_ITEMS = [
+  "Spreadsheets",
+  "Email threads",
+  "Shared folders",
+  "Phone updates",
+  "Property photos",
+  "Status meetings",
+];
+
+const SC = [
+  [0.03, 0.08, -6],
+  [0.5, 0.03, 5],
+  [0.28, 0.3, -3],
+  [0.58, 0.47, 7],
+  [0.04, 0.64, 4],
+  [0.36, 0.84, -5],
+];
+
 export function OpsSections() {
+  const s2Ref = useRef<HTMLElement>(null);
+  const srcRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
   const stpRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const srcEl = srcRef.current;
+    const s2El = s2Ref.current;
+    if (!srcEl || !s2El) return;
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const chips = Array.from(srcEl.querySelectorAll<HTMLElement>(".chip"));
+    const card = srcEl.querySelector<HTMLElement>(".cc");
+    const btn = s2El.querySelector<HTMLButtonElement>("#tgl");
+    const lab = btn?.querySelector<HTMLElement>("span");
+    const h = s2El.querySelector<HTMLElement>("#s2t");
+
+    if (!card || !btn || !lab || !h) return;
+
+    let conn = false;
+    let W = 0;
+    let H = 0;
+    const nat: number[] = [];
+    let cx = 0;
+    let cy = 0;
+    let cw = 0;
+    let ch = 0;
+
+    const geo = () => {
+      W = srcEl.clientWidth;
+      H = srcEl.clientHeight;
+      cx = W * 0.1;
+      cy = H * 0.04;
+      cw = W * 0.8;
+      ch = H * 0.92;
+      Object.assign(card.style, {
+        left: cx + "px",
+        top: cy + "px",
+        width: cw + "px",
+        height: ch + "px",
+      });
+    };
+
+    const T = (i: number, c: boolean) => {
+      if (c) {
+        const g = (ch - 64 - 72) / 6; // 72px bottom room for the caption (wraps on mobile)
+        return {
+          x: cx + cw * 0.055,
+          y: cy + 64 + i * g + (g - 44) / 2,
+          rotation: 0,
+          width: cw * 0.89,
+        };
+      }
+      return {
+        x: SC[i][0] * (W - (nat[i] || 120)),
+        y: SC[i][1] * (H - 44),
+        rotation: SC[i][2],
+        width: nat[i] || 120,
+      };
+    };
+
+    const col = (c: boolean) =>
+      c
+        ? {
+            backgroundColor: "rgba(228,240,236,.1)",
+            color: "#E4F0EC",
+            borderColor: "rgba(228,240,236,.2)",
+          }
+        : {
+            backgroundColor: "#F6FAF9",
+            color: "#102A43",
+            borderColor: "rgba(16,42,67,.16)",
+          };
+
+    const put = (c: boolean) => {
+      gsap.set(chips, {
+        x: (i) => T(i, c).x,
+        y: (i) => T(i, c).y,
+        rotation: (i) => T(i, c).rotation,
+        width: (i) => T(i, c).width,
+        ...col(c),
+      });
+      gsap.set(card, { opacity: c ? 1 : 0 });
+      gsap.set(srcEl.querySelectorAll(".ck"), { opacity: c ? 1 : 0 });
+      lab.textContent = c ? "See the scattered view" : "See the connected view";
+    };
+
+    const go = (c: boolean) => {
+      conn = c;
+      lab.textContent = c ? "See the scattered view" : "See the connected view";
+      if (reduced) {
+        put(c);
+        return;
+      }
+      gsap.to(chips, {
+        x: (i) => T(i, c).x,
+        y: (i) => T(i, c).y,
+        rotation: (i) => T(i, c).rotation,
+        width: (i) => T(i, c).width,
+        ...col(c),
+        duration: 0.95,
+        stagger: 0.07,
+        ease: "power3.inOut",
+        overwrite: true,
+      });
+      gsap.to(card, { opacity: c ? 1 : 0, duration: 0.6, delay: c ? 0.2 : 0 });
+      gsap.to(srcEl.querySelectorAll(".ck"), {
+        opacity: c ? 1 : 0,
+        duration: 0.3,
+        stagger: 0.07,
+        delay: c ? 0.8 : 0,
+      });
+    };
+
+    const onResize = () => {
+      geo();
+      put(conn);
+    };
+
+    const init = () => {
+      chips.forEach((c) => nat.push(c.offsetWidth));
+      geo();
+      if (reduced) {
+        put(true);
+        h.classList.add("in");
+      } else {
+        put(false);
+        const io = new IntersectionObserver(
+          ([e], o) => {
+            if (e.isIntersecting) {
+              h.classList.add("in");
+              setTimeout(() => go(true), 700);
+              o.disconnect();
+            }
+          },
+          { threshold: 0.55 }
+        );
+        io.observe(srcEl);
+      }
+      window.addEventListener("resize", onResize);
+    };
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(init);
+    } else {
+      init();
+    }
+
+    const onBtnClick = () => go(!conn);
+    btn.addEventListener("click", onBtnClick);
 
     // Section 3 Row Observers
     const rowsEl = rowsRef.current;
@@ -54,6 +218,8 @@ export function OpsSections() {
     }
 
     return () => {
+      btn.removeEventListener("click", onBtnClick);
+      window.removeEventListener("resize", onResize);
       rowIo?.disconnect();
       stpIo?.disconnect();
     };
@@ -61,8 +227,39 @@ export function OpsSections() {
 
   return (
     <>
+      {/* SECTION 2: Why chase six sources? */}
+      <section className="wrap s2" id="s2" ref={s2Ref}>
+        <div id="s2t">
+          <h2>
+            The case is one. <mark>Why chase six sources?</mark>
+          </h2>
+          <p>
+            Bring the data, documents and people together. Open a case and see
+            the whole picture.
+          </p>
+          <button className="tgl" id="tgl">
+            <span>See the scattered view</span> →
+          </button>
+        </div>
+
+        <div className="src" id="src" ref={srcRef}>
+          <div className="cc">
+            <h5>One case. One record.</h5>
+            <small>Every update leads back to the same case.</small>
+          </div>
+          {CHIP_ITEMS.map((item) => (
+            <div key={item} className="chip">
+              {item}
+              <svg className="ck" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                <path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* SECTION 3: Connected details. Less repeated work. */}
-      <section className="wrap wd" id="how-it-works">
+      <section className="wrap wd">
         <h2>Connected details. Less repeated work.</h2>
         <div className="rows" id="rows" ref={rowsRef}>
           {/* Row 1: Connect */}

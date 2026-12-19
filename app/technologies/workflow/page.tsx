@@ -70,7 +70,7 @@ export default function WorkflowProduct() {
               <Link className="btn" href="/contact">
                 Discuss your workflow
               </Link>
-              <a className="lnk" href="#how-it-works">
+              <a className="lnk" href="#s2">
                 See how it works ↓
               </a>
             </div>
