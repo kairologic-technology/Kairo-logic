@@ -1,5 +1,5 @@
 import { enquirySchema } from "@/lib/enquiry-validation";
-import { processEnquiry, getEnquiryDiagnostics } from "@/lib/enquiry-service";
+import { processEnquiry } from "@/lib/enquiry-service";
 
 const json = (
   body: unknown,
@@ -11,34 +11,33 @@ const json = (
     headers: { "Cache-Control": "no-store", ...extra },
   });
 
-/**
- * Diagnostic GET endpoint to easily verify in the browser whether
- * environment variables are properly loaded on Vercel.
- */
-export async function GET() {
-  const diagnostics = getEnquiryDiagnostics();
-  return json({
-    status: "online",
-    time: new Date().toISOString(),
-    environmentVariables: {
-      recipientEmailConfigured: diagnostics.hasRecipientEmail,
-      resendConfigured: diagnostics.hasResend,
-      smtpConfigured: diagnostics.hasSmtpUser && diagnostics.hasSmtpPass,
-      googleSheetsConfigured: diagnostics.hasGoogleSheets,
-    },
-    note:
-      !diagnostics.hasResend &&
-      (!diagnostics.hasSmtpUser || !diagnostics.hasSmtpPass) &&
-      !diagnostics.hasGoogleSheets
-        ? "Warning: No notification credentials detected in runtime. If you added them in Vercel Project Settings, you must Redeploy your project."
-        : "Credentials detected.",
-  });
+// ponytail: in-memory limit is per server instance, so it slows bots rather than
+// stopping a distributed flood. Move to Vercel KV / Upstash if spam becomes real.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
 }
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin)
     return json({ error: "Please submit this form from the website." }, 403);
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (rateLimited(ip))
+    return json(
+      { error: "Too many enquiries. Please try again in a few minutes." },
+      429,
+      { "Retry-After": "600" },
+    );
   if (!request.headers.get("content-type")?.includes("application/json"))
     return json({ error: "Unsupported request format." }, 415);
   if (Number(request.headers.get("content-length") || 0) > 16000)
@@ -73,18 +72,14 @@ export async function POST(request: Request) {
     timestamp: new Date().toISOString(),
   });
 
-  return json(
-    {
-      ok: true,
-      delivered: {
-        email: result.emailSent,
-        sheets: result.sheetsSaved,
+  if (!result.emailSent && !result.sheetsSaved)
+    return json(
+      {
+        error:
+          "We could not send your enquiry right now. Please try again shortly.",
       },
-      warning:
-        result.errors.length > 0
-          ? result.errors.join("; ")
-          : undefined,
-    },
-    201,
-  );
+      502,
+    );
+
+  return json({ ok: true }, 201);
 }

@@ -825,9 +825,6 @@ html { scroll-padding-top: 115px; }
 .c-prose h2 { font-size: 30px; margin-block: 38px 18px; }
 .c-prose p { font-size: 21px; color: var(--c-muted); margin-block: 15px; }
 .c-prose .c-button { margin-top: 30px; }
-.c-owner-inbox .brand { color: var(--c-ink); }
-.c-owner-inbox .inbox-card { background: white; border-color: var(--c-rule); }
-.c-owner-inbox .inbox-card h2 { font-size: 25px; }
 
 .product-detail { background: var(--frost); color: var(--ink); font: 20px/1.6 var(--c-type); border: 1px solid var(--line); }
 .product-detail :is(h1,h2,h3,h4) { font-family: var(--c-type); }

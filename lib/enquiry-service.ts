@@ -9,26 +9,6 @@ export interface EnquiryData {
   timestamp?: string;
 }
 
-export interface DiagnosticsStatus {
-  hasRecipientEmail: boolean;
-  hasResend: boolean;
-  hasSmtpUser: boolean;
-  hasSmtpPass: boolean;
-  hasGoogleSheets: boolean;
-}
-
-export function getEnquiryDiagnostics(): DiagnosticsStatus {
-  return {
-    hasRecipientEmail: Boolean(
-      process.env.ENQUIRY_RECIPIENT_EMAIL || process.env.ENQUIRY_REVIEWER_EMAIL
-    ),
-    hasResend: Boolean(process.env.RESEND_API_KEY?.trim()),
-    hasSmtpUser: Boolean(process.env.SMTP_USER?.trim()),
-    hasSmtpPass: Boolean(process.env.SMTP_PASS?.trim()),
-    hasGoogleSheets: Boolean(process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim()),
-  };
-}
-
 function buildHtmlTemplate(data: EnquiryData, formattedDate: string): string {
   return `
 <!DOCTYPE html>
@@ -131,8 +111,7 @@ export async function processEnquiry(data: EnquiryData): Promise<{
   const recipient =
     process.env.ENQUIRY_RECIPIENT_EMAIL?.trim() ||
     process.env.ENQUIRY_REVIEWER_EMAIL?.trim() ||
-    process.env.SMTP_USER?.trim() ||
-    "ipvishal5@gmail.com";
+    process.env.SMTP_USER?.trim();
 
   let emailSent = false;
   let sheetsSaved = false;
@@ -144,13 +123,7 @@ export async function processEnquiry(data: EnquiryData): Promise<{
   const smtpPass = process.env.SMTP_PASS?.trim().replace(/\s+/g, "");
   const sheetsUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
 
-  console.log("[Kairologic Enquiry Processing]:", {
-    id: data.id,
-    hasResend: Boolean(resendApiKey),
-    hasSmtp: Boolean(smtpUser && smtpPass),
-    hasSheets: Boolean(sheetsUrl),
-    recipient,
-  });
+  console.log("[Kairologic Enquiry Processing]:", { id: data.id });
 
   if (!resendApiKey && (!smtpUser || !smtpPass) && !sheetsUrl) {
     const warning =
@@ -160,7 +133,7 @@ export async function processEnquiry(data: EnquiryData): Promise<{
   }
 
   // 1. Resend Delivery (if RESEND_API_KEY is configured)
-  if (resendApiKey) {
+  if (resendApiKey && recipient) {
     try {
       const fromEmail =
         process.env.RESEND_FROM_EMAIL?.trim() ||
@@ -197,7 +170,7 @@ export async function processEnquiry(data: EnquiryData): Promise<{
   }
 
   // 2. SMTP / Gmail Delivery (via Nodemailer)
-  if (!emailSent && smtpUser && smtpPass) {
+  if (!emailSent && recipient && smtpUser && smtpPass) {
     try {
       const isCustomSmtp =
         process.env.SMTP_HOST &&
@@ -281,12 +254,9 @@ export async function processEnquiry(data: EnquiryData): Promise<{
     }
   }
 
-  // 4. Always record in server console
+  // 4. Record the outcome only; no personal fields in server logs
   console.log("[Kairologic Enquiry Processed Result]:", {
     id: data.id,
-    name: data.name,
-    email: data.email,
-    organisation: data.organisation,
     timestamp,
     emailSent,
     sheetsSaved,
