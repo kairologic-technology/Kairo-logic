@@ -69,6 +69,11 @@ export const OPS_FAQS: readonly ProductFaqItem[] = [
       "Each account shows its current stage and the dates recorded against it, such as the demand notice service date, possession notice publication and Section 14 filing, hearing and order. This helps management see where attention is needed before a deadline slips.",
   },
   {
+    question: "What platform is Kairologic Ops built on?",
+    answer:
+      "Kairologic Ops is built on Salesforce. Salesforce runs the underlying infrastructure and platform security, and we configure the case records, document templates, workflows, dashboards and role-based access around your team's process. Salesforce is a trademark of Salesforce, Inc. and is named here only to describe the platform Kairologic Ops runs on.",
+  },
+  {
     question: "Who can view or edit sensitive case files?",
     answer:
       "Access is defined by role. Each person sees and acts only on the cases, documents and approvals aligned to their responsibility.",
@@ -102,9 +107,9 @@ export const LEX_FAQS: readonly ProductFaqItem[] = [
       "On Kairologic's own dedicated server, not on third-party PDF or OCR services. Heavy work such as OCR and compression runs there, so large case bundles do not slow down your own computer. Some checks, such as previewing pages, run directly in your browser.",
   },
   {
-    question: "Which case types and papers does Kairologic Lex handle?",
+    question: "Does Kairologic Lex only work with SARFAESI and DRT papers?",
     answer:
-      "Kairologic Lex arranges, indexes and paginates the papers your team adds for three case types. Securitisation Application under Section 17 before the DRT: list of dates and synopsis, affidavit, Section 13(2) Demand Notice, Section 13(3A) objection and the bank's reply, Section 13(4) Possession Notice, newspaper publication, sale or auction notice, title documents, interim and delay condonation applications, Vakalatnama and court fee receipt. Original Application under Section 19 before the DRT: affidavit, loan and security documents, statement of account with BBE certificate, demand or recall notice, interim application, Vakalatnama and court fee receipt. Section 14 application before the CMM or DM: the authorised officer's affidavit and authorisation, loan and security documents, the Section 13(2), 13(3A) and 13(4) papers, statement of account and Vakalatnama. The checklist for each case type can be configured to your advocates' practice. Lex organises the papers; your advocate reviews and files them. Kairologic Lex is independent and not affiliated with eCourts or the DRT.",
+      "No. Kairologic Lex works with the PDFs, scans and photos for the matters your team files, for courts that accept e-filing. You choose the papers, their order and the court's rules, such as size limits, margins and page numbering, and Lex prepares the bundle to match. For teams that handle recovery matters, ready-made checklists are available, for example: a Securitisation Application under Section 17 (with the Section 13(2) Demand Notice, Section 13(4) Possession Notice, affidavit and Vakalatnama), an Original Application under Section 19, and a Section 14 application before the CMM or DM. Checklists for other case types can be set up around your advocates' practice. Lex organises the papers; your advocate reviews and files them. Kairologic Lex is independent and not affiliated with eCourts, the DRT or any court.",
   },
   {
     question: "What happens to typed PDFs versus scanned pages?",

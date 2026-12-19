@@ -117,7 +117,7 @@ export function OpsSections() {
           {/* Row 4: Control */}
           <div className="r2">
             <div className="w2">Control</div>
-            <p>Permissions aligned to each team’s role.</p>
+            <p>Permissions aligned to each team’s role, using Salesforce’s role-based access controls.</p>
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <rect x="20" y="36" width="40" height="34" fill="#102A43" />
               <circle cx="40" cy="52" r="5" fill="#7FE0C3" />
@@ -171,7 +171,7 @@ export function OpsSections() {
               <path className="nd2" fill="#16876D" d="M27 33h14v14H27z" />
             </svg>
             <h3>Configure</h3>
-            <span>System setup</span>
+            <span>Set up on Salesforce</span>
           </div>
 
           {/* Step 3: Handover */}

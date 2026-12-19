@@ -11,7 +11,7 @@ import "./ops.css";
 const canonicalUrl = `${SITE_CONFIG.url}/technologies/workflow`;
 const pageTitle = "SARFAESI Case Management Software for Banks & NBFCs | Kairologic Ops";
 const pageDescription =
-  "SARFAESI case management for banks, NBFCs and ARCs. Prepare the Section 13(2) Demand Notice, Section 13(4) Possession Notice, Section 14 application, Panchnama, Inventory and E-Auction Sale Notice from one case record, and track every account by stage.";
+  "SARFAESI case management for banks, NBFCs and ARCs, built on Salesforce. Prepare the Section 13(2) Demand Notice, Section 13(4) Possession Notice, Section 14 application, Panchnama, Inventory and E-Auction Sale Notice from one case record, and track every account by stage.";
 
 export const metadata: Metadata = {
   title: { absolute: pageTitle },

@@ -6,7 +6,7 @@ const STEPS = [
   {
     num: "01",
     title: "Drop the documents",
-    desc: "Add the case papers in your browser: petition, affidavit, notices, Vakalatnama, annexures and scans.",
+    desc: "Add the case papers in your browser: petitions, affidavits, notices, annexures, scans and photos.",
   },
   {
     num: "02",
