@@ -50,8 +50,9 @@ export default function DocumentIntegrity() {
             Built for <mark>document integrity</mark> and verifiable filings.
           </h2>
           <p className="kc">
-            Checksums, page-count validation and non-destructive processing keep
-            your originals intact and portal-compliant.
+            Checksums, page-count checks and non-destructive processing are
+            designed to keep your originals intact and help files meet portal
+            requirements.
           </p>
         </div>
 

@@ -8,8 +8,9 @@ export default function CourtFilingPanel({ hidden }: { hidden?: boolean }) {
         <h2>A day of filing work, automated in one click.</h2>
         <p>
           Merge, smart OCR, compress, paginate, apply the bank seal, and split
-          into portal-ready bundles — all inside your web browser, nothing to
-          install, running unattended while your team handles the next case.
+          into parts sized for the portal. You start it from your web browser
+          with nothing to install, and it runs on our server while your team
+          handles the next case.
         </p>
         <ul>
           <li>1-click full pipeline</li>

@@ -9,7 +9,7 @@ const description =
   "How Kairologic Technologies handles, secures, and protects enquiry information submitted via our website.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: {
     canonical: canonicalUrl,
@@ -48,22 +48,30 @@ export default function Privacy() {
         </p>
         <h2>Where it goes</h2>
         <p>
-          Enquiries are stored in the website’s database. The enquiry inbox is
-          restricted to the authorised site owner. We do not display your enquiry
-          publicly.
+          This notice covers enquiries sent through this website only. Your
+          enquiry is emailed to our team&apos;s mailbox and recorded in a
+          private spreadsheet that only our team can open. Both are provided by
+          Google (Gmail and Google Sheets). We do not display your enquiry
+          publicly or sell it to anyone.
         </p>
         <h2>Abuse prevention</h2>
         <p>
-          We store submission times and a hashed network identifier to help limit
-          automated or repeated submissions. The form does not ask for a phone
-          number.
+          To limit automated or repeated submissions, the website briefly holds
+          your network (IP) address in server memory. It is not written to the
+          spreadsheet or the email. The form does not ask for a phone number.
         </p>
         <h2>Website analytics and performance</h2>
         <p>
-          We use aggregated page-view, performance, and interaction telemetry to
-          understand which pages and workflows visitors find useful. No personal
-          enquiry fields (such as your name, email address, or message) are sent
-          to analytics services.
+          We use Vercel Web Analytics and Speed Insights to see which pages are
+          visited and how fast they load, and Microsoft Clarity to understand
+          how visitors use pages. Clarity may record clicks, scrolling and page
+          interactions. Form fields such as your name, email address and message
+          are not sent to these services.
+        </p>
+        <h2>How long we keep it</h2>
+        <p>
+          We keep enquiries for as long as needed to respond and follow up on
+          your request, and delete them when you ask us to.
         </p>
         <h2>Keep the first message brief</h2>
         <p>
@@ -71,10 +79,12 @@ export default function Privacy() {
           or passwords in this form. We can discuss an appropriate way to
           exchange records separately.
         </p>
-        <h2>Questions or deletion requests</h2>
+        <h2>Your rights and questions</h2>
         <p>
-          Submit an enquiry using the same email address and tell us what you
-          would like to correct or delete.
+          You can ask to see, correct or delete the details you sent us, or
+          withdraw your permission to be contacted. Submit an enquiry using the
+          same email address and tell us what you would like us to do. We aim
+          to respond within a reasonable time.
         </p>
         <a className="c-button" href="/contact">
           Return to the enquiry form

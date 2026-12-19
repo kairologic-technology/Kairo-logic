@@ -8,7 +8,7 @@ import { getTechnologiesPageJsonLd } from "@/lib/seo-schema";
 const canonicalUrl = `${SITE_CONFIG.url}/technologies`;
 
 export const metadata: Metadata = {
-  title: "Our Technologies | Kairologic Technologies",
+  title: { absolute: "Our Technologies | Kairologic Technologies" },
   description:
     "Explore Kairologic's operational platforms: Kairologic Ops for SARFAESI tracking, Kairologic Lex for case management, Liquid Text, and e-court filing automation, and Manufacturing Suite for shop-floor tracking.",
   alternates: {

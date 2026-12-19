@@ -299,7 +299,7 @@ export default function ZeroInstallation() {
           </svg>
           <span className="mb-app-name">Lex Mobile</span>
         </div>
-        <span className="mb-cloud-tag">Cloud</span>
+        <span className="mb-cloud-tag">Web</span>
       </div>
 
       <div className="mb-content">
@@ -364,16 +364,16 @@ export default function ZeroInstallation() {
             </h2>
             <h3>Any laptop. Any tablet. Any mobile.</h3>
             <p>
-              Kairologic Lex operates as a high-performance web service. Simply
-              open your browser, drop your case files, and let the cloud engine
-              automate the entire pipeline: selective OCR, 300 DPI conversion,
-              pagination, digital seals, and portal-ready splitting.
+              Kairologic Lex is a web application. Open your browser, add your
+              case files, and our own processing server runs the steps you
+              choose: OCR, page numbering, seals, compression and splitting
+              to the court&apos;s size limits.
             </p>
             <ul>
               <li>Instant browser access</li>
               <li>Server-side OCR &amp; processing</li>
               <li>Works on Mac, Windows, iOS &amp; Android</li>
-              <li>Zero hardware load</li>
+              <li>Light on your computer</li>
             </ul>
           </div>
 

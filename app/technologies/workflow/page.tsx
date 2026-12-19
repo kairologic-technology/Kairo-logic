@@ -52,34 +52,32 @@ export default function WorkflowProduct() {
         <div className="wrap bc">
           <Link href="/technologies">Technologies</Link>
           <span>/</span>
-          <b>SARFAESI Case Management (Kairologic Ops)</b>
+          <b>SARFAESI (Kairologic Ops)</b>
         </div>
 
         <section className="wrap hero ops-hero">
           <div>
             <h1>
-              SARFAESI cases, structured.
+              Your data, structured.
               <span>Your team, connected.</span>
             </h1>
             <p className="lead">
-              One place for every SARFAESI account, from the Section 13(2)
-              Demand Notice to symbolic possession, the Section 14
-              application, physical possession and the e-auction. Borrower
-              details, notices, property photos and field reports stay on one
-              case record, with access defined by role.
+              A clear place for your records, documents and daily work. We build
+              your digital workspace around your process, with organised
+              information, clear responsibilities and access defined by role.
             </p>
             <div className="btns">
               <Link className="btn" href="/contact">
                 Discuss your workflow
               </Link>
-              <a className="lnk" href="#s2">
+              <a className="lnk" href="#how-it-works">
                 See how it works ↓
               </a>
             </div>
             <div className="chips">
-              <span>Section 13(2) &amp; 13(4) notices</span>
-              <span>Section 14 tracking</span>
-              <span>Panchnama &amp; auction records</span>
+              <span>Process mapping</span>
+              <span>System setup</span>
+              <span>Team handover</span>
             </div>
           </div>
 

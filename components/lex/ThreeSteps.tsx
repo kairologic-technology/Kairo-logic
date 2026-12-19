@@ -6,7 +6,7 @@ const STEPS = [
   {
     num: "01",
     title: "Drop the documents",
-    desc: "Put the case folder’s PDFs and scans into the input folder.",
+    desc: "Add the case papers in your browser: petition, affidavit, notices, Vakalatnama, annexures and scans.",
   },
   {
     num: "02",
@@ -16,7 +16,7 @@ const STEPS = [
   {
     num: "03",
     title: "Upload with confidence",
-    desc: "Portal-ready parts land in the output folder, with a written report.",
+    desc: "Download the parts, sized for the portal, with a written report for your advocate to review.",
   },
 ] as const;
 

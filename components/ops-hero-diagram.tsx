@@ -5,9 +5,9 @@ import gsap from "gsap";
 
 const BY = [100, 196, 292];
 const C = [
-  "SARFAESI work scattered across spreadsheets, emails and folders",
-  "Every notice and record has its place.",
-  "The same case. A different view for each team.",
+  "Work scattered across spreadsheets, emails and folders",
+  "Everything has its place.",
+  "The same case. A different view.",
 ];
 
 const P = [
@@ -352,7 +352,7 @@ export default function OpsHeroDiagram() {
         </g>
       </svg>
       <p className="cap2" id="cap" ref={capRef}>
-        SARFAESI work scattered across spreadsheets, emails and folders
+        Work scattered across spreadsheets, emails and folders
       </p>
     </div>
   );

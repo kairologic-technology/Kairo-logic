@@ -21,7 +21,7 @@ const STEPS = [
   },
   {
     title: "Pagination",
-    desc: "“Page X of Y” printed on every page, exactly where the court expects it.",
+    desc: "“Page X of Y” printed on every page, in the position you set for the court.",
   },
   {
     title: "Seal",
@@ -29,7 +29,7 @@ const STEPS = [
   },
   {
     title: "Split",
-    desc: "Divided into portal-ready parts that never cut a document mid-way.",
+    desc: "Divided into parts sized for the portal, split at document boundaries.",
   },
 ] as const;
 

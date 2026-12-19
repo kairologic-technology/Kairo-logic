@@ -89,7 +89,7 @@ export function HeroSculpture() {
             <ShieldCheck size={15} />
           </div>
           <div className="sat-text">
-            <strong>Protected &amp; Secure</strong>
+            <strong>Access controls</strong>
             <span className="sat-live">
               <span className="sat-beacon sat-beacon-green" />
               Role-based access
@@ -199,8 +199,8 @@ const VERTICALS: PipelineVertical[] = [
     kernelSubtitle: "Approval Pipeline",
     rightNodes: [
       { title: "Reviewer Sign-off", sub: "Approved with verified timestamp", tag: "STEP 04", status: "verified" },
-      { title: "Sent to Stakeholders", sub: "Secure delivery to all parties", tag: "STEP 05", status: "verified" },
-      { title: "Stored in Archive", sub: "Organized & instantly searchable", tag: "STEP 06", status: "verified" },
+      { title: "Sent to Stakeholders", sub: "Shared with the right people", tag: "STEP 05", status: "verified" },
+      { title: "Stored in Archive", sub: "Organised and searchable", tag: "STEP 06", status: "verified" },
     ],
   },
   {

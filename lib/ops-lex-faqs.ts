@@ -15,12 +15,12 @@ export const GENERAL_FAQS: readonly ProductFaqItem[] = [
   {
     question: "Do you build from scratch or configure existing platforms?",
     answer:
-      "We configure proven platforms (Kairologic Ops, Kairologic Lex, and Manufacturing Suite) around your exact workflow instead of coding from scratch. That means faster rollout, lower risk, and zero forced workarounds in Excel.",
+      "We configure proven platforms (Kairologic Ops, Kairologic Lex, and Manufacturing Suite) around your exact workflow instead of coding from scratch. That is designed to mean faster rollout and fewer workarounds in spreadsheets.",
   },
   {
-    question: "Can Kairologic run offline or on our own office computers?",
+    question: "Do we need to install anything on our office computers?",
     answer:
-      "Kairologic Lex runs entirely in your web browser with zero software installation, so your team can open and prepare filings on any PC, laptop, or tablet. Kairologic Ops and Manufacturing Suite also run seamlessly in the browser.",
+      "No. Kairologic Lex, Kairologic Ops and Manufacturing Suite are web applications, so your team works from a modern browser on a PC, laptop, tablet or phone. They need an internet connection; nothing has to be installed.",
   },
   {
     question: "What happens after the system is handed over?",
@@ -93,13 +93,18 @@ export const LEX_FAQS: readonly ProductFaqItem[] = [
   {
     question: "Do we need to install any heavy software or PDF drivers on our computers?",
     answer:
-      "No installation is required. Kairologic Lex is an instant web service: open your browser, drop your case files, and the cloud engine carries out merging, high-accuracy OCR, Bates stamping, compression, and splitting on demand.",
+      "No installation is required. Kairologic Lex is a web application: open your browser on a laptop, tablet or phone, add your case files, and our own processing server handles merging, OCR, page numbering, seals, compression and splitting. Your files are not sent to third-party services.",
   },
   {
     question:
-      "Does text recognition (OCR) and document processing happen in the cloud?",
+      "Where are my documents processed?",
     answer:
-      "Yes. The heavy document processing and OCR engine run server-side in the cloud. It accurately converts non-searchable scans into crisp, searchable text without stressing your local machine's memory or CPU.",
+      "On Kairologic's own dedicated server, not on third-party PDF or OCR services. Heavy work such as OCR and compression runs there, so large case bundles do not slow down your own computer. Some checks, such as previewing pages, run directly in your browser.",
+  },
+  {
+    question: "Which case types and papers does Kairologic Lex handle?",
+    answer:
+      "Kairologic Lex arranges, indexes and paginates the papers your team adds for three case types. Securitisation Application under Section 17 before the DRT: list of dates and synopsis, affidavit, Section 13(2) Demand Notice, Section 13(3A) objection and the bank's reply, Section 13(4) Possession Notice, newspaper publication, sale or auction notice, title documents, interim and delay condonation applications, Vakalatnama and court fee receipt. Original Application under Section 19 before the DRT: affidavit, loan and security documents, statement of account with BBE certificate, demand or recall notice, interim application, Vakalatnama and court fee receipt. Section 14 application before the CMM or DM: the authorised officer's affidavit and authorisation, loan and security documents, the Section 13(2), 13(3A) and 13(4) papers, statement of account and Vakalatnama. The checklist for each case type can be configured to your advocates' practice. Lex organises the papers; your advocate reviews and files them. Kairologic Lex is independent and not affiliated with eCourts or the DRT.",
   },
   {
     question: "What happens to typed PDFs versus scanned pages?",
@@ -109,18 +114,18 @@ export const LEX_FAQS: readonly ProductFaqItem[] = [
   {
     question: "Will splitting a large filing cut a document mid-way?",
     answer:
-      "No. Kairologic Lex divides the output into portal-ready parts cleanly so individual documents are never split mid-way.",
+      "Kairologic Lex is designed to split the output at document boundaries, so each part stays within the portal's size limit. If a single document is larger than the limit, it has to be divided, and the written report shows where each part starts and ends.",
   },
   {
     question: "What steps run when we click RUN?",
     answer:
-      "One click runs the complete routine unattended: merging PDFs, scans and photos, adding an index cover page, running selective OCR, compressing to portal limits, paginating every page, applying the bank seal, and splitting into portal-ready parts.",
+      "One click runs the routine you have set up: merging PDFs, scans and photos, adding an index cover page, running selective OCR, compressing to portal limits, numbering the pages, applying the bank seal, and splitting into parts sized for the portal.",
   },
   {
     question:
       "How do we verify the output before uploading to the e-court portal?",
     answer:
-      "Automated pre-flight and post-flight page-count checks run alongside structured inspection logs detailing file sizes, page splits and any anomalies before you upload.",
+      "Lex checks page counts before and after processing and gives you a written report with file sizes, page splits and any issues it found. Your advocate reviews the output before uploading it.",
   },
 ];
 

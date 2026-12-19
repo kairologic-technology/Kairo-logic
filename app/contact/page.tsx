@@ -11,7 +11,7 @@ const description =
   "Get in touch with Kairologic Technologies to discuss your business workflows, document automation, or request a focused 30-minute system walkthrough.";
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: {
     canonical: canonicalUrl,

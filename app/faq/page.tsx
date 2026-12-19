@@ -15,16 +15,16 @@ import "./faq.css";
 const canonicalUrl = `${SITE_CONFIG.url}/faq`;
 
 export const metadata: Metadata = {
-  title: "FAQ | Kairologic Technologies",
+  title: { absolute: "FAQ | Kairologic Technologies" },
   description:
-    "Answers to common questions about how Kairologic configures workflows, Kairologic Ops (SARFAESI), Kairologic Lex (offline e-court filing), and Manufacturing Suite.",
+    "Answers to common questions about how Kairologic configures workflows, Kairologic Ops (SARFAESI), Kairologic Lex (e-court filing), and Manufacturing Suite.",
   alternates: {
     canonical: canonicalUrl,
   },
   openGraph: {
     title: "FAQ | Kairologic Technologies",
     description:
-      "Answers to common questions about Kairologic platforms, offline e-court filing, SARFAESI workflows, and factory workforce systems.",
+      "Answers to common questions about Kairologic platforms, e-court filing preparation, SARFAESI workflows, and factory workforce systems.",
     url: canonicalUrl,
     type: "website",
   },
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "FAQ | Kairologic Technologies",
     description:
-      "Answers to common questions about Kairologic platforms, offline e-court filing, SARFAESI workflows, and factory workforce systems.",
+      "Answers to common questions about Kairologic platforms, e-court filing preparation, SARFAESI workflows, and factory workforce systems.",
   },
 };
 
