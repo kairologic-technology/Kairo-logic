@@ -5,6 +5,44 @@ import Link from "next/link";
 import gsap from "gsap";
 import { OPS_FAQS } from "@/lib/ops-lex-faqs";
 
+const SARFAESI_DOCS = [
+  {
+    tag: "Section 13(2)",
+    name: "Demand Notice",
+    desc: "The 60-day demand to the borrower and guarantors, filled from the loan account and tracked through dispatch and service.",
+  },
+  {
+    tag: "Section 13(3A)",
+    name: "Reply to Representation",
+    desc: "Your response to the borrower's objection, linked to the demand notice so the timeline stays clear.",
+  },
+  {
+    tag: "Section 13(4)",
+    name: "Possession Notice",
+    desc: "Symbolic possession notice, affixation photos and the newspaper publication record, kept on the same case.",
+  },
+  {
+    tag: "Section 14",
+    name: "Application to CMM / DM",
+    desc: "Application and affidavit for the Chief Metropolitan Magistrate or District Magistrate, with filing, hearing and order status.",
+  },
+  {
+    tag: "Physical possession",
+    name: "Panchnama & Inventory",
+    desc: "Site panchnama, inventory of movables and geo-tagged property photos recorded at handover.",
+  },
+  {
+    tag: "Sale",
+    name: "Valuation Report & E-Auction Sale Notice",
+    desc: "Valuation details, reserve price and the 30-day sale notice, ready for publication and the auction file.",
+  },
+  {
+    tag: "Closure",
+    name: "Sale Certificate",
+    desc: "Sale certificate details and final recovery status, closing the account with its full document history.",
+  },
+];
+
 const CHIP_ITEMS = [
   "Spreadsheets",
   "Email threads",
@@ -69,7 +107,7 @@ export function OpsSections() {
 
     const T = (i: number, c: boolean) => {
       if (c) {
-        const g = (ch - 64 - 52) / 6;
+        const g = (ch - 64 - 72) / 6; // 72px bottom room for the caption (wraps on mobile)
         return {
           x: cx + cw * 0.055,
           y: cy + 64 + i * g + (g - 44) / 2,
@@ -263,7 +301,7 @@ export function OpsSections() {
           {/* Row 1: Connect */}
           <div className="r2">
             <div className="w2">Connect</div>
-            <p>Data, documents and field evidence converge into one record.</p>
+            <p>Loan account details, notices, property photos and field reports converge into one SARFAESI case record.</p>
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <g className="bn" fill="#102A43">
                 <path d="M8 10h17v18H8z" />
@@ -283,8 +321,9 @@ export function OpsSections() {
           <div className="r2">
             <div className="w2">Prepare</div>
             <p>
-              Case information feeds a document template and keeps the next
-              action in view.
+              Borrower and security details fill the Section 13(2) Demand
+              Notice, Section 13(4) Possession Notice and Panchnama templates,
+              and keep the next action in view.
             </p>
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <rect x="16" y="6" width="48" height="68" fill="#102A43" />
@@ -297,7 +336,7 @@ export function OpsSections() {
           {/* Row 3: See */}
           <div className="r2">
             <div className="w2">See</div>
-            <p>See where cases stand and where attention is needed.</p>
+            <p>See every account by stage, from demand notice to symbolic possession, Section 14 order, physical possession and auction, and where attention is needed.</p>
             <svg viewBox="0 0 80 80" aria-hidden="true">
               <g fill="#102A43">
                 <rect className="b3" x="8" y="42" width="14" height="32" />
@@ -325,6 +364,24 @@ export function OpsSections() {
             </svg>
           </div>
         </div>
+      </section>
+
+      {/* SECTION 3b: Real SARFAESI documents (SEO-relevant names) */}
+      <section className="wrap dl" id="documents">
+        <h2>Every SARFAESI document, from one case record.</h2>
+        <p className="sub">
+          Templates are configured to your institution&apos;s approved formats
+          and reviewed by your legal team before use.
+        </p>
+        <ol className="dlist">
+          {SARFAESI_DOCS.map((d) => (
+            <li key={d.name}>
+              <span>{d.tag}</span>
+              <h3>{d.name}</h3>
+              <p>{d.desc}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* SECTION 4: Built around your process. */}

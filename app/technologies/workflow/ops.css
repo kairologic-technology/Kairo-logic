@@ -462,6 +462,61 @@
   transform: none;
 }
 
+/* Section 3b: SARFAESI documents */
+.ops-page .dl {
+  padding-top: 0;
+  padding-bottom: var(--sec);
+}
+.dl h2 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-size: clamp(34px, 4.4vw, 64px);
+  line-height: 1;
+  max-width: 15em;
+}
+.dl .sub {
+  margin-top: 22px;
+  max-width: 46ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+  opacity: 0.85;
+}
+.dlist {
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(32px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+.dlist li {
+  background: var(--frost);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 22px;
+}
+.dlist span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.dlist h3 {
+  margin-top: 8px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.dlist p {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+
 /* Section 4: Built around your process */
 .ops-page .hw {
   padding-top: 0;
@@ -676,9 +731,12 @@
 }
 
 @media (max-width: 900px) {
-  .s2,
+  .ops-page .s2,
   .cl .wrap {
     grid-template-columns: 1fr;
+  }
+  .src {
+    height: 480px;
   }
   .r2 {
     grid-template-columns: 1fr 80px;

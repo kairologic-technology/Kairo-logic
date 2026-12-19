@@ -58,9 +58,15 @@ export const OPS_FAQS: readonly ProductFaqItem[] = [
   },
   {
     question:
-      "How does it handle statutory recovery and DM/CMM timelines?",
+      "Which SARFAESI documents can Kairologic Ops prepare?",
     answer:
-      "Case information feeds directly into document templates and keeps the next action in view, so management can see where cases stand and where attention is needed before deadlines slip.",
+      "Kairologic Ops can be configured to prepare the Section 13(2) Demand Notice, Section 13(3A) reply, Section 13(4) Possession Notice, Section 14 application to the CMM or DM, Panchnama, Inventory, E-Auction Sale Notice and Sale Certificate from one case record, using your institution's approved formats.",
+  },
+  {
+    question:
+      "How does it track the 60-day demand notice period and Section 14 timelines?",
+    answer:
+      "Each account shows its current stage and the dates recorded against it, such as the demand notice service date, possession notice publication and Section 14 filing, hearing and order. This helps management see where attention is needed before a deadline slips.",
   },
   {
     question: "Who can view or edit sensitive case files?",

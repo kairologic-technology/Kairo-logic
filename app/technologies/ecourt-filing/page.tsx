@@ -22,7 +22,7 @@ const pageDescription =
   "Kairologic Lex is a complete legal intelligence suite: structured case management, multi-document Liquid Text workspace, and automated e-court filing — all in your web browser, nothing to install.";
 
 export const metadata: Metadata = {
-  title: pageTitle,
+  title: { absolute: pageTitle },
   description: pageDescription,
   alternates: { canonical: canonicalUrl },
   openGraph: {

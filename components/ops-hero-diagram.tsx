@@ -5,9 +5,9 @@ import gsap from "gsap";
 
 const BY = [100, 196, 292];
 const C = [
-  "Work scattered across spreadsheets, emails and folders",
-  "Everything has its place.",
-  "The same case. A different view.",
+  "SARFAESI work scattered across spreadsheets, emails and folders",
+  "Every notice and record has its place.",
+  "The same case. A different view for each team.",
 ];
 
 const P = [
@@ -163,7 +163,7 @@ export default function OpsHeroDiagram() {
         id="hv"
         viewBox="0 0 560 380"
         role="img"
-        aria-label="Scattered work flows into one structured workspace and connects the whole team"
+        aria-label="Scattered SARFAESI records, demand and possession notices flow into one structured case workspace shared by management, the legal team and the field team"
       >
         <g fontSize={15} fontWeight={600} fill="#102A43">
           <text id="t0" x={0} y={22}>
@@ -352,7 +352,7 @@ export default function OpsHeroDiagram() {
         </g>
       </svg>
       <p className="cap2" id="cap" ref={capRef}>
-        Work scattered across spreadsheets, emails and folders
+        SARFAESI work scattered across spreadsheets, emails and folders
       </p>
     </div>
   );
